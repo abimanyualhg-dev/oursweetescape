@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="lovecursor.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Sweet Escape</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="orbit.css">
+</head>
+<body class="home-page">
+
+<!-- GLOBAL CELESTIAL BACKGROUND -->
+
+<div class="galaxy-background" aria-hidden="true">
+
+    <!-- BACKGROUND STARS -->
+
+    <div class="star-field" aria-hidden="true"></div>
+
+
+    <!-- CONSTELLATION LEFT -->
+
+    <svg class="constellation constellation-left"
+         viewBox="0 0 400 300"
+         aria-hidden="true">
+
+        <polyline points="
+            25,30
+            95,65
+            135,145
+            220,115
+            285,45
+            365,75
+        "/>
+
+        <polyline points="
+            135,145
+            165,220
+            105,275
+        "/>
+
+        <circle cx="25" cy="30" r="2.5"/>
+        <circle cx="95" cy="65" r="2"/>
+        <circle cx="135" cy="145" r="3"/>
+        <circle cx="220" cy="115" r="2"/>
+        <circle cx="285" cy="45" r="2.5"/>
+        <circle cx="365" cy="75" r="2"/>
+        <circle cx="165" cy="220" r="2"/>
+        <circle cx="105" cy="275" r="2.5"/>
+
+    </svg>
+
+
+    <!-- CONSTELLATION RIGHT -->
+
+    <svg class="constellation constellation-right"
+         viewBox="0 0 400 300"
+         aria-hidden="true">
+
+        <polyline points="
+            25,250
+            100,180
+            175,205
+            240,140
+            270,65
+            365,25
+        "/>
+
+        <polyline points="
+            240,140
+            325,170
+            375,235
+        "/>
+
+        <circle cx="25" cy="250" r="2.5"/>
+        <circle cx="100" cy="180" r="2"/>
+        <circle cx="175" cy="205" r="2.5"/>
+        <circle cx="240" cy="140" r="3"/>
+        <circle cx="270" cy="65" r="2"/>
+        <circle cx="365" cy="25" r="2.5"/>
+        <circle cx="325" cy="170" r="2"/>
+        <circle cx="375" cy="235" r="2.5"/>
+
+    </svg>
+
+
+</div>
+
+
+<!-- SECTION 1 : WELCOME -->
+
+<section class="panel hero">
+
+    <!-- MAIN TYPOGRAPHY -->
+
+    <div class="hero-content">
+
+        <p class="hero-welcome">
+            WELCOME TO OUR
+        </p>
+
+        <img src="welcome.png"
+             class="welcome-img"
+             alt="GALAKSI">
+
+        <p class="hero-tagline">
+            Galuh Abimanyu Kita Selamanya Indah
+        </p>
+
+    </div>
+
+
+    <!-- SCROLL INDICATOR -->
+
+    <a href="#counting" class="scroll-indicator">
+
+        <span>EXPLORE OUR UNIVERSE</span>
+
+        <div class="scroll-arrow"></div>
+
+    </a>
+
+</section>
+
+
+<!-- SECTION 2 : COUNTING -->
+
+<section class="panel counting" id="counting">
+
+<div class="timer-box">
+
+<h2 id="anniversaryDate">December 28 2025</h2>
+
+<div class="until-line">— until —</div>
+
+<div id="fullDate"></div>
+
+<div id="wibClock"></div>
+
+<div class="count-grid">
+<div><span id="days">0</span><small>Days</small></div>
+<div><span id="hours">0</span><small>Hours</small></div>
+<div><span id="minutes">0</span><small>Minutes</small></div>
+<div><span id="seconds">0</span><small>Seconds</small></div>
+</div>
+
+<p>AND STILL COUNTING</p>
+
+<div id="specialDay"></div>
+  
+</div>
+</section>
+
+<!-- SECTION 3 : MEMORIES -->
+
+<section class="panel memories">
+
+    <!-- GOLDEN NEBULA -->
+
+    <canvas class="nebula" aria-hidden="true"></canvas>
+
+
+    <!-- PHOTO & VIDEO -->
+
+    <div class="media-stack">
+
+        <div class="media-box">
+            <img src="fotolandscape.jpg" alt="">
+        </div>
+
+        <div class="media-box">
+            <video autoplay muted loop playsinline>
+                <source src="cliplandscape.mp4"
+                        type="video/mp4">
+            </video>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     SECTION 4 : INTERACTIVE
+========================================== -->
+
+<section class="panel quotes-section">
+
+    <button id="generateBtn">
+        Generate Quotes
+    </button>
+
+    <div id="quoteOutput"></div>
+
+
+    <button id="loginBtn" class="quote-btn">
+        LOGIN FOR AG COUPLE
+    </button>
+
+
+    <button id="magicTouchBtn" class="quote-btn">
+        ✨ MAGIC TOUCH
+    </button>
+
+
+    <button id="magicGardenBtn" class="quote-btn">
+        🌸 MAGIC GARDEN
+    </button>
+
+
+    <button id="orbitBtn"
+            class="quote-btn"
+            type="button">
+
+        🪐 OUR FIRST ORBIT
+
+    </button>
+
+</section>
+
+
+<!-- ==========================================
+     OUR FIRST ORBIT
+========================================== -->
+
+<dialog id="orbitAlbum"
+        aria-labelledby="orbitTitle">
+
+    <div class="orbit-layout">
+
+
+        <!-- HEADER -->
+
+        <header class="orbit-header">
+
+            <button id="orbitClose"
+                    type="button"
+                    autofocus>
+
+                ← BACK
+
+            </button>
+
+
+            <h1 id="orbitTitle">
+                OUR FIRST ORBIT
+            </h1>
+
+
+            <div></div>
+
+        </header>
+
+
+        <!-- MONTHLY SLIDES -->
+
+        <div id="orbitStage"
+             class="orbit-stage"
+             aria-live="polite">
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="orbit-navigation"
+             aria-label="Album navigation">
+
+            <button id="orbitPrev"
+                    type="button">
+
+                ‹ PREVIOUS
+
+            </button>
+
+
+            <span id="orbitCount">
+
+                01 / 12
+
+            </span>
+
+
+            <button id="orbitNext"
+                    type="button">
+
+                NEXT ›
+
+            </button>
+
+        </nav>
+
+
+    </div>
+
+</dialog>
+
+<!-- LOGIN POPUP -->
+<div id="loginPopup">
+
+<div class="login-box">
+
+<h2>AG Couple Login</h2>
+
+<input id="loginUsername" placeholder="ID">
+
+<input id="loginPassword" type="password" placeholder="Password">
+
+<button onclick="submitLogin()">Enter</button>
+
+<p id="loginError"></p>
+
+</div>
+
+</div>
+
+<script src="auth.js"></script>
+<script src="quotes.js"></script>
+<script src="script.js"></script>
+<script src="orbit.js"></script>
+
+</body>
+</html>

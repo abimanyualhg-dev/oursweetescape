@@ -1,0 +1,868 @@
+/* ==================================================
+   OUR FIRST ORBIT
+   GALAKSI - ANNIVERSARY SCRAPBOOK
+
+   01. Global Settings
+   02. Album Layout
+   03. Header
+   04. Slide Layout
+   05. Polaroid Frames
+   06. January Special Layout
+   07. Typography
+   08. Navigation
+   09. Animation
+   10. Responsive Mobile
+   11. Reduced Motion
+================================================== */
+
+
+/* ==================================================
+   01. GLOBAL SETTINGS
+================================================== */
+
+html:has(#orbitAlbum[open]) {
+    overflow: hidden;
+}
+
+
+/* Hide main sections while album is open */
+
+.home-page:has(#orbitAlbum[open]) > .panel {
+    visibility: hidden;
+}
+
+
+/* Fullscreen album */
+
+#orbitAlbum {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #D6B77A;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+}
+
+
+/* Keep global celestial background visible */
+
+#orbitAlbum::backdrop {
+    background: transparent;
+}
+
+
+/* ==================================================
+   02. ALBUM LAYOUT
+================================================== */
+
+.orbit-layout {
+    width: 100%;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: grid;
+
+    grid-template-rows:
+        auto
+        1fr
+        auto;
+
+    padding: 38px 5vw;
+
+    gap: 25px;
+}
+
+
+/* ==================================================
+   03. HEADER
+================================================== */
+
+.orbit-header {
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        auto
+        1fr;
+
+    align-items: center;
+
+    width: 100%;
+}
+
+
+#orbitTitle {
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(20px, 1.55vw, 32px);
+
+    font-weight: 500;
+
+    letter-spacing: 7px;
+
+    text-align: center;
+
+    color: #D6B77A;
+}
+
+
+#orbitClose {
+    justify-self: start;
+
+    background: transparent;
+
+    border: none;
+
+    color: #D6B77A;
+
+    font-family: 'Cinzel', serif;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    letter-spacing: 3px;
+
+    padding: 12px;
+
+    opacity: .75;
+
+    transition:
+        opacity .35s ease,
+        transform .35s ease;
+}
+
+
+#orbitClose:hover {
+    opacity: 1;
+
+    transform: translateX(-5px);
+}
+
+
+/* ==================================================
+   04. SLIDE LAYOUT
+================================================== */
+
+.orbit-stage {
+    width: 100%;
+
+    max-width: 1600px;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    touch-action: pan-y pinch-zoom;
+}
+
+
+.orbit-slide {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 58fr)
+        minmax(0, 42fr);
+
+    align-items: center;
+
+    gap: 4%;
+
+    padding: 65px 30px;
+}
+
+
+/* ==================================================
+   05. POLAROID FRAMES
+================================================== */
+
+.orbit-photos {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    max-width: 780px;
+
+    margin: auto;
+}
+
+
+/* Physical frame */
+
+.orbit-photos figure {
+    position: relative;
+
+    flex: 0 1 53%;
+
+    width: 53%;
+
+    min-width: 0;
+
+    margin: 0;
+
+    padding:
+        2%
+        2%
+        8%;
+
+    background: #F5E9D3;
+
+    border: 1px solid rgba(255,255,255,.35);
+
+    border-radius: 3px;
+
+    box-shadow:
+        0 12px 28px rgba(0,0,0,.32);
+
+    transition:
+        transform .45s ease;
+
+    transform-origin: center center;
+
+    backface-visibility: hidden;
+
+    will-change: transform, opacity;
+
+    color: #500F20;
+
+    text-align: center;
+}
+
+/* Paper texture */
+
+.orbit-photos figure::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        125deg,
+        rgba(255,255,255,.12),
+        transparent 45%,
+        rgba(85,53,18,.035)
+    );
+}
+
+
+/* Preserve original photo ratio */
+
+.orbit-photos :is(img, canvas) {
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    max-height: 53vh;
+
+    object-fit: contain;
+
+    object-position: center;
+
+    background: #F5E9D3;
+
+    border-radius: 1px;
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+}
+
+
+/* First polaroid */
+
+.orbit-photos figure:first-child {
+    z-index: 1;
+
+    transform:
+        translateY(-4%)
+        rotate(-8deg);
+
+    animation:
+        orbitPhotoFirst
+        1.15s
+        cubic-bezier(.22,1,.36,1)
+        backwards;
+}
+
+
+/* Second polaroid */
+
+.orbit-photos figure:nth-child(2) {
+    z-index: 2;
+
+    margin-left: -10%;
+
+    transform:
+        translateY(6%)
+        rotate(7deg);
+
+    animation:
+        orbitPhotoSecond
+        1.2s
+        cubic-bezier(.22,1,.36,1)
+        .28s
+        backwards;
+}
+
+
+/* Hover interaction */
+
+@media (hover: hover) {
+
+    .orbit-photos figure:first-child:hover {
+        z-index: 3;
+
+        transform:
+            translateY(-8%)
+            rotate(-5deg)
+            scale(1.035);
+
+        box-shadow:
+            0 22px 55px rgba(0,0,0,.45);
+    }
+
+
+    .orbit-photos figure:nth-child(2):hover {
+        z-index: 3;
+
+        transform:
+            translateY(2%)
+            rotate(4deg)
+            scale(1.035);
+
+        box-shadow:
+            0 22px 55px rgba(0,0,0,.45);
+    }
+
+}
+
+
+/* ==================================================
+   06. JANUARY SPECIAL LAYOUT
+================================================== */
+
+.orbit-photos.single {
+    justify-content: center;
+}
+
+
+.orbit-photos.single figure:first-child {
+    flex: 0 1 62%;
+
+    width: 62%;
+
+    max-width: 440px;
+
+    transform: rotate(-5deg);
+
+    animation:
+        orbitPhotoSingle
+        1.3s
+        cubic-bezier(.22,1,.36,1)
+        backwards;
+}
+
+
+.orbit-photos.single :is(img, canvas) {
+    max-height: 56vh;
+}
+
+
+@media (hover: hover) {
+
+    .orbit-photos.single figure:first-child:hover {
+        transform:
+            translateY(-12px)
+            rotate(-2deg)
+            scale(1.035);
+    }
+
+}
+
+
+/* Missing photo */
+
+.orbit-photos .photo-missing {
+    min-height: 180px;
+
+    display: grid;
+
+    place-items: center;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 20px;
+}
+
+
+/* ==================================================
+   07. TYPOGRAPHY
+================================================== */
+
+.orbit-copy {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    padding-left: 5%;
+
+    text-align: left;
+
+    color: #D6B77A;
+}
+
+
+/* Month */
+
+.orbit-copy h2 {
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(23px, 2.1vw, 44px);
+
+    font-weight: 500;
+
+    letter-spacing: 4px;
+
+    line-height: 1.4;
+
+    color: #D6B77A;
+
+    margin-bottom: 20px;
+
+    animation:
+        orbitTextFade
+        1s ease .65s both;
+}
+
+
+/* Together / Under the Same Sky */
+
+.orbit-copy p {
+    font-family: 'Great Vibes', cursive;
+
+    font-size: clamp(40px, 3.8vw, 76px);
+
+    font-weight: 400;
+
+    line-height: 1.35;
+
+    letter-spacing: 1px;
+
+    color: #D6B77A;
+
+    margin-bottom: 24px;
+
+    animation:
+        orbitTextFade
+        1.1s ease .95s both;
+}
+
+
+/* Monthly caption */
+
+.orbit-copy em {
+    display: block;
+
+    max-width: 470px;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(22px, 1.55vw, 32px);
+
+    font-weight: 500;
+
+    font-style: italic;
+
+    line-height: 1.6;
+
+    letter-spacing: .6px;
+
+    color: #D6B77A;
+
+    animation:
+        orbitTextFade
+        1.1s ease 1.25s both;
+}
+
+
+/* ==================================================
+   08. NAVIGATION
+================================================== */
+
+.orbit-navigation {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: clamp(25px, 4vw, 75px);
+
+    padding-bottom: 10px;
+}
+
+
+#orbitPrev,
+#orbitNext {
+    background: transparent;
+
+    border: none;
+
+    color: #D6B77A;
+
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(14px, 1vw, 19px);
+
+    font-weight: 500;
+
+    letter-spacing: 2px;
+
+    padding: 14px 12px;
+
+    opacity: .8;
+
+    transition:
+        opacity .35s ease,
+        transform .35s ease;
+}
+
+
+#orbitPrev:not(:disabled):hover {
+    opacity: 1;
+
+    transform: translateX(-6px);
+}
+
+
+#orbitNext:not(:disabled):hover {
+    opacity: 1;
+
+    transform: translateX(6px);
+}
+
+
+#orbitPrev:disabled,
+#orbitNext:disabled {
+    opacity: .25;
+}
+
+
+#orbitCount {
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(16px, 1.15vw, 23px);
+
+    font-weight: 500;
+
+    letter-spacing: 4px;
+
+    white-space: nowrap;
+
+    color: #D6B77A;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+#orbitAlbum button:focus-visible {
+    outline: 1px solid #D6B77A;
+
+    outline-offset: 5px;
+}
+
+
+/* ==================================================
+   09. OPTIMIZED ANIMATIONS
+================================================== */
+
+
+/* FIRST PHOTO */
+
+@keyframes orbitPhotoFirst {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translate3d(-75vw, -4%, 0)
+            rotate(-16deg);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translate3d(0, -4%, 0)
+            rotate(-8deg);
+
+    }
+
+}
+
+
+/* SECOND PHOTO */
+
+@keyframes orbitPhotoSecond {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translate3d(-90vw, 6%, 0)
+            rotate(-7deg);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translate3d(0, 6%, 0)
+            rotate(7deg);
+
+    }
+
+}
+
+
+/* JANUARY SINGLE PHOTO */
+
+@keyframes orbitPhotoSingle {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translate3d(-75vw, 0, 0)
+            rotate(-14deg);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translate3d(0, 0, 0)
+            rotate(-5deg);
+
+    }
+
+}
+
+
+/* TEXT FADE */
+
+@keyframes orbitTextFade {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* ==================================================
+   10. RESPONSIVE MOBILE
+================================================== */
+
+@media (max-width: 850px) {
+
+    .orbit-layout {
+        padding: 22px 18px;
+
+        gap: 15px;
+    }
+
+
+    .orbit-header {
+        grid-template-columns:
+            1fr
+            auto
+            1fr;
+    }
+
+
+    #orbitTitle {
+        font-size: clamp(14px, 3.5vw, 21px);
+
+        letter-spacing: 3px;
+    }
+
+
+    #orbitClose {
+        font-size: 11px;
+
+        letter-spacing: 1px;
+
+        padding: 10px 0;
+    }
+
+
+    .orbit-slide {
+        grid-template-columns: 1fr;
+
+        gap: 48px;
+
+        padding: 35px 10px 20px;
+    }
+
+
+    .orbit-photos {
+        width: min(82vw, 460px);
+    }
+
+
+    .orbit-photos figure {
+        padding:
+            2.5%
+            2.5%
+            10%;
+    }
+
+
+    .orbit-photos :is(img, canvas) {
+        max-height: 36vh;
+    }
+
+
+    .orbit-photos.single figure:first-child {
+        width: 72%;
+
+        flex-basis: 72%;
+    }
+
+
+    .orbit-photos.single :is(img, canvas) {
+        max-height: 40vh;
+    }
+
+
+    .orbit-copy {
+        align-items: center;
+
+        padding: 0 12px;
+
+        text-align: center;
+    }
+
+
+    .orbit-copy h2 {
+        font-size: 23px;
+
+        letter-spacing: 3px;
+
+        margin-bottom: 12px;
+    }
+
+
+    .orbit-copy p {
+        font-size: clamp(38px, 10vw, 55px);
+
+        margin-bottom: 14px;
+    }
+
+
+    .orbit-copy em {
+        font-size: 21px;
+
+        max-width: 360px;
+
+        line-height: 1.5;
+    }
+
+
+    .orbit-navigation {
+        gap: 20px;
+
+        padding-bottom: 0;
+    }
+
+
+    #orbitPrev,
+    #orbitNext {
+        font-size: 12px;
+
+        letter-spacing: 1px;
+
+        padding: 14px 5px;
+    }
+
+
+    #orbitCount {
+        font-size: 15px;
+
+        letter-spacing: 2px;
+    }
+
+}
+
+
+/* ==================================================
+   11. REDUCED MOTION
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #orbitAlbum *,
+    #orbitAlbum *::before,
+    #orbitAlbum *::after {
+
+        animation: none;
+
+        transition: none;
+
+    }
+
+}

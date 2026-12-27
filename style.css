@@ -1,0 +1,1580 @@
+/* ==================================================
+   OUR SWEET ESCAPE
+   BURGUNDY & CHAMPAGNE EDITION
+
+   01. Global Settings
+   02. Color Palette
+   03. Layout
+   04. Welcome Logo
+   05. Animation
+   06. Timer & Counter
+   07. Homepage Typography
+   08. Golden Nebula
+   09. Photo & Video
+   10. Buttons
+   11. Popup Settings
+   12. Login Popup
+   13. Call Popup
+   14. Responsive Mobile
+================================================== */
+
+
+/* ==================================================
+   01. GLOBAL SETTINGS
+================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: url("lovecursor.png"), auto;
+}
+
+body {
+    background: radial-gradient(
+        ellipse at center,
+        #500F20 0%,
+        #240810 100%
+    );
+
+    background-attachment: fixed;
+    color: white;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    font-family: 'Inter', sans-serif;
+}
+
+
+/* ==================================================
+   02. COLOR PALETTE
+================================================== */
+
+body.home-page {
+    --champagne: #D6B77A;
+    --ivory: #F5E9D3;
+    --antique-gold: #B89560;
+    --soft-champagne: #E8D1A7;
+
+    color: var(--ivory);
+    font-family: 'Cormorant Garamond', serif;
+
+    isolation: isolate;
+}
+
+
+/* ==================================================
+   03. LAYOUT
+================================================== */
+
+.panel {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    position: relative;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 1px;
+    font-size: 2rem;
+}
+
+small,
+p,
+#wibClock,
+#fullDate,
+#quoteOutput,
+.until-line {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+
+/* ==================================================
+   04. WELCOME LOGO
+================================================== */
+
+/* GLOBAL CELESTIAL BACKGROUND */
+
+.home-page .galaxy-background {
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+/* ==================================================
+   ANNIVERSARY FIREWORKS
+================================================== */
+
+.home-page .gold-fireworks {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    pointer-events: none;
+
+    z-index: 2;
+
+    opacity: .9;
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .home-page .gold-fireworks {
+
+        opacity: .75;
+
+    }
+
+}
+
+/* HERO CONTAINER */
+
+.home-page .hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+
+/* ==================================================
+   04A. BACKGROUND STARS
+================================================== */
+
+.home-page .star-field {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 0;
+
+    animation: galaxyAppear 3s ease both;
+}
+
+
+/* Bintang kecil */
+
+.home-page .galaxy-star {
+    position: absolute;
+
+    border-radius: 50%;
+    background: #D6B77A;
+
+    box-shadow:
+        0 0 4px rgba(214,183,122,.45);
+
+    animation: starTwinkle
+        var(--duration)
+        ease-in-out
+        infinite;
+
+    animation-delay: var(--delay);
+}
+
+
+/* Bintang berujung empat */
+
+.home-page .galaxy-sparkle {
+    position: absolute;
+
+    background: #D6B77A;
+
+    clip-path: polygon(
+        50% 0%,
+        59% 40%,
+        100% 50%,
+        59% 60%,
+        50% 100%,
+        41% 60%,
+        0% 50%,
+        41% 40%
+    );
+
+    animation: sparkleTwinkle
+        var(--duration)
+        ease-in-out
+        infinite;
+
+    animation-delay: var(--delay);
+}
+
+
+/* ==================================================
+   04B. CONSTELLATIONS
+================================================== */
+
+.home-page .constellation {
+    position: absolute;
+
+    width: min(24vw, 380px);
+    height: auto;
+
+    pointer-events: none;
+    z-index: 1;
+
+    animation: constellationAppear 4s ease both;
+}
+
+.home-page .constellation-left {
+    top: 4%;
+    left: 3%;
+}
+
+.home-page .constellation-right {
+    bottom: 4%;
+    right: 3%;
+}
+
+.home-page .constellation polyline {
+    fill: none;
+
+    stroke: #D6B77A;
+    stroke-width: .7;
+
+    opacity: .35;
+}
+
+.home-page .constellation circle {
+    fill: #D6B77A;
+
+    animation: constellationGlow
+        5s ease-in-out infinite;
+}
+
+.home-page .constellation circle:nth-child(even) {
+    animation-delay: -2.5s;
+}
+
+
+/* ==================================================
+   04C. SHOOTING STAR
+================================================== */
+
+.home-page .shooting-star {
+    position: absolute;
+
+    width: 130px;
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        rgba(214,183,122,1),
+        rgba(214,183,122,.45),
+        transparent
+    );
+
+    pointer-events: none;
+
+    animation: shootingStar 1.6s ease-out forwards;
+}
+
+.home-page .shooting-star::before {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    top: 50%;
+
+    width: 3px;
+    height: 3px;
+
+    border-radius: 50%;
+    background: #E8CF96;
+
+    transform: translateY(-50%);
+
+    box-shadow:
+        0 0 5px #D6B77A,
+        0 0 12px #D6B77A;
+}
+
+
+/* ==================================================
+   04D. MAIN TYPOGRAPHY
+================================================== */
+
+.home-page .hero-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    text-align: center;
+}
+
+
+/* WELCOME TO OUR */
+
+.home-page .hero-welcome {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(16px, 1.15vw, 24px);
+    font-weight: 400;
+    letter-spacing: 8px;
+
+    color: var(--champagne);
+
+    margin-bottom: 0;
+
+    animation: fadeUp 1.8s ease .5s both;
+}
+
+
+/* GALAKSI */
+
+.home-page .welcome-img {
+    display: block;
+
+    width: min(85vw, 650px);
+    height: auto;
+    margin: 0;
+
+    animation: logoReveal 2.4s ease 1s both;
+}
+
+
+/* KEPANJANGAN GALAKSI */
+
+.home-page .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 1.67vw, 36px);
+    font-weight: 500;
+    font-style: italic;
+
+    letter-spacing: 1.5px;
+    line-height: 1.5;
+
+    color: var(--champagne);
+
+    margin-top: 0;
+
+    animation: fadeUp 1.8s ease 2s both;
+}
+
+
+/* ==================================================
+   04E. SCROLL INDICATOR
+================================================== */
+
+.home-page .scroll-indicator {
+    position: absolute;
+
+    bottom: 6%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 16px;
+
+    color: var(--champagne);
+    text-decoration: none;
+
+    z-index: 3;
+
+    animation: scrollReveal 1.8s ease 3.2s both;
+}
+
+.home-page .scroll-indicator span {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(11px, .75vw, 15px);
+    font-weight: 400;
+
+    letter-spacing: 4px;
+    white-space: nowrap;
+
+    opacity: .75;
+
+    transition: opacity .4s ease;
+}
+
+.home-page .scroll-indicator:hover span {
+    opacity: 1;
+}
+
+.home-page .scroll-arrow {
+    width: 15px;
+    height: 15px;
+
+    border-right: 1px solid var(--champagne);
+    border-bottom: 1px solid var(--champagne);
+
+    animation: floatingArrow 2.5s ease-in-out infinite;
+}
+
+
+/* ==================================================
+   04F. CELESTIAL ANIMATIONS
+================================================== */
+
+@keyframes galaxyAppear {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+@keyframes starTwinkle {
+
+    0%, 100% {
+        opacity: .15;
+        transform: scale(.8);
+    }
+
+    50% {
+        opacity: .85;
+        transform: scale(1.15);
+    }
+
+}
+
+
+@keyframes sparkleTwinkle {
+
+    0%, 100% {
+        opacity: .12;
+        transform: scale(.6);
+    }
+
+    50% {
+        opacity: .85;
+        transform: scale(1.15);
+    }
+
+}
+
+
+@keyframes constellationAppear {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: .55;
+    }
+
+}
+
+
+@keyframes constellationGlow {
+
+    0%, 100% {
+        opacity: .35;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+}
+
+
+@keyframes shootingStar {
+
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-30deg);
+    }
+
+    15% {
+        opacity: .9;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-450px, 260px) rotate(-30deg);
+    }
+
+}
+
+
+@keyframes logoReveal {
+
+    from {
+        opacity: 0;
+        transform: scale(.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+@keyframes scrollReveal {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+@keyframes floatingArrow {
+
+    0%, 100% {
+        transform: translateY(0) rotate(45deg);
+        opacity: .4;
+    }
+
+    50% {
+        transform: translateY(8px) rotate(45deg);
+        opacity: 1;
+    }
+
+}
+
+
+/* ==================================================
+   04G. HERO MOBILE
+================================================== */
+
+@media (max-width: 768px) {
+
+    .home-page .constellation {
+        width: 38vw;
+    }
+
+    .home-page .hero-welcome {
+        letter-spacing: 5px;
+    }
+
+    .home-page .scroll-indicator {
+        bottom: 7%;
+    }
+
+    .home-page .scroll-indicator span {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .home-page .scroll-arrow {
+        width: 12px;
+        height: 12px;
+    }
+
+}
+
+
+/* Layar pendek */
+
+@media (max-height: 500px) {
+
+    .home-page .hero {
+        padding-bottom: 100px;
+    }
+
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-page .hero *,
+    .home-page .hero *::before {
+        animation: none;
+    }
+
+    .home-page .constellation {
+        opacity: .55;
+    }
+
+    .home-page .galaxy-star,
+    .home-page .galaxy-sparkle {
+        opacity: .5;
+    }
+
+    .home-page .scroll-arrow {
+        transform: rotate(45deg);
+    }
+
+}
+
+
+/* SECTION 2 TIMER */
+
+.timer-box {
+    text-align: center;
+    animation: fadeUp 2s ease forwards;
+}
+
+
+/* WELCOME TO OUR */
+
+.home-page .hero-welcome {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(16px, 1.15vw, 24px);
+    font-weight: 400;
+    letter-spacing: 8px;
+    color: var(--champagne);
+
+    margin-bottom: 0;
+}
+
+
+/* GALAKSI */
+
+.home-page .welcome-img {
+    display: block;
+    width: min(85vw, 650px);
+    height: auto;
+    margin: 0;
+}
+
+
+/* KEPANJANGAN GALAKSI */
+
+.home-page .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 1.67vw, 36px);
+    font-weight: 500;
+    font-style: italic;
+    letter-spacing: 1.5px;
+    line-height: 1.5;
+    color: var(--champagne);
+
+    margin-top: 0;
+}
+
+
+/* SECTION 2 TIMER */
+
+.timer-box {
+    text-align: center;
+    animation: fadeUp 2s ease forwards;
+}
+
+
+/* ==================================================
+   05. ANIMATION
+================================================== */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ==================================================
+   06. TIMER & COUNTER - BASE SETTINGS
+================================================== */
+
+/* Jam WIB */
+
+#wibClock {
+    font-size: 1.5rem;
+    margin: 10px 0;
+    opacity: .9;
+}
+
+
+/* Tanggal sekarang */
+
+#fullDate {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    opacity: .75;
+}
+
+
+/* Until */
+
+.until-line {
+    font-size: 1.3rem;
+    letter-spacing: 4px;
+    opacity: .6;
+    margin: 18px 0;
+    font-style: italic;
+}
+
+
+/* Counter layout */
+
+.count-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    margin: 30px 0;
+}
+
+
+/* Counter default */
+
+.count-grid span {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #FF8FC7;
+    text-shadow: 0 0 22px #FF8FC7;
+}
+
+
+/* And Still Counting */
+
+.timer-box p {
+    letter-spacing: 4px;
+    opacity: .8;
+    font-size: 2rem;
+}
+
+
+/* Anniversary & Monthversary */
+
+#specialDay {
+    margin-top: 24px;
+    min-height: 32px;
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #FF8FC7;
+    text-shadow: 0 0 18px rgba(255,143,199,.8);
+}
+
+
+/* Quotes */
+
+#quoteOutput {
+    margin-top: 50px;
+    max-width: 760px;
+    min-height: 140px;
+    text-align: center;
+    font-size: 1.7rem;
+    line-height: 1.8;
+    padding: 0 20px;
+}
+
+
+/* ==================================================
+   07. HOMEPAGE TYPOGRAPHY
+================================================== */
+
+/* Unified Champagne Gold */
+
+.home-page #anniversaryDate,
+.home-page .until-line,
+.home-page #fullDate,
+.home-page #wibClock,
+.home-page .count-grid span,
+.home-page .count-grid small,
+.home-page .timer-box p,
+.home-page #specialDay,
+.home-page #quoteOutput {
+    color: var(--champagne);
+    opacity: 1;
+    text-shadow: none;
+}
+
+
+/* Tanggal jadian */
+
+.home-page #anniversaryDate {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(26px, 1.67vw, 36px);
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+
+/* Kaligrafi */
+
+.home-page .until-line,
+.home-page #specialDay {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+
+
+/* Until */
+
+.home-page .until-line {
+    font-size: clamp(26px, 1.56vw, 34px);
+    font-style: normal;
+}
+
+
+/* ==================================================
+   ANNIVERSARY & MONTHVERSARY
+================================================== */
+
+.home-page #specialDay {
+    font-size: clamp(36px, 2.5vw, 54px);
+    text-align: center;
+}
+
+
+/* ==================================================
+   FIRST ANNIVERSARY TITLE
+================================================== */
+
+.home-page #specialDay strong {
+
+    display: block;
+
+    font-family: 'Cinzel', serif;
+    font-size: clamp(26px, 2.2vw, 46px);
+    font-weight: 500;
+
+    letter-spacing: 4px;
+    line-height: 1.4;
+
+    color: #D6B77A;
+
+    margin-top: 36px;
+
+    animation:
+        anniversaryReveal 2.5s ease-out both,
+        anniversaryGlow 5s ease-in-out 2.5s infinite;
+
+}
+
+
+/* ==================================================
+   FIRST ANNIVERSARY MESSAGE
+================================================== */
+
+.home-page #specialDay em {
+
+    display: block;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 1.6vw, 34px);
+    font-weight: 500;
+    font-style: italic;
+
+    letter-spacing: 1px;
+    line-height: 1.6;
+
+    color: #D6B77A;
+
+    margin-top: 14px;
+
+    animation:
+        anniversaryReveal 2.5s ease-out 2s both;
+
+}
+
+
+/* ==================================================
+   ANNIVERSARY REVEAL
+================================================== */
+
+@keyframes anniversaryReveal {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            translateY(18px)
+            scale(.97);
+
+        filter: blur(6px);
+
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        filter: blur(0);
+
+    }
+
+}
+
+
+/* ==================================================
+   GOLDEN BREATHING GLOW
+================================================== */
+
+@keyframes anniversaryGlow {
+
+    0%, 100% {
+
+        text-shadow:
+            0 0 8px rgba(214,183,122,.18),
+            0 0 20px rgba(214,183,122,.10);
+
+    }
+
+    50% {
+
+        text-shadow:
+            0 0 10px rgba(214,183,122,.45),
+            0 0 24px rgba(214,183,122,.30),
+            0 0 40px rgba(214,183,122,.15);
+
+    }
+
+}
+
+
+/* ==================================================
+   ANNIVERSARY MOBILE
+================================================== */
+
+@media (max-width: 768px) {
+
+    .home-page #specialDay strong {
+
+        font-size: clamp(21px, 5vw, 28px);
+        letter-spacing: 2px;
+        margin-top: 28px;
+
+    }
+
+    .home-page #specialDay em {
+
+        font-size: 21px;
+        letter-spacing: .5px;
+        padding: 0 12px;
+        margin-top: 12px;
+
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-page #specialDay strong,
+    .home-page #specialDay em {
+
+        animation: none;
+
+    }
+
+}
+
+
+/* Tanggal dan jam */
+
+.home-page #fullDate,
+.home-page #wibClock {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(25px, 1.6vw, 34px);
+    font-weight: 600;
+    letter-spacing: 2px;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+
+/* Angka counter dan golden glow */
+
+.home-page .count-grid span {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(46px, 3vw, 66px);
+    font-weight: 600;
+    font-variant-numeric: lining-nums tabular-nums;
+
+    text-shadow:
+        0 0 5px rgba(214,183,122,.65),
+        0 0 12px rgba(214,183,122,.45),
+        0 0 25px rgba(214,183,122,.30),
+        0 0 45px rgba(214,183,122,.15);
+}
+
+
+/* Days, Hours, Minutes, Seconds */
+
+.home-page .count-grid small {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 1.1vw, 24px);
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+
+/* And Still Counting */
+
+.home-page .timer-box p {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(18px, 1.15vw, 26px);
+    font-weight: 500;
+    letter-spacing: 5px;
+}
+
+
+/* Quotes */
+
+.home-page #quoteOutput {
+    font-size: clamp(26px, 1.67vw, 36px);
+    font-weight: 500;
+    font-style: italic;
+    letter-spacing: 1px;
+    line-height: 1.6;
+}
+
+
+/* ==================================================
+   08. Golden Nebula
+================================================== */
+
+.home-page .memories {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+
+/* WEBGL CANVAS */
+
+.home-page .nebula {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+    opacity: .9;
+
+    background:
+        radial-gradient(
+            ellipse at 0% 35%,
+            rgba(214,183,122,.15),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 100% 70%,
+            rgba(214,183,122,.15),
+            transparent 35%
+        );
+}
+
+
+/* WEBGL ACTIVE */
+
+.home-page .nebula.ready {
+    background: none;
+}
+
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 768px) {
+
+    .home-page .nebula {
+        opacity: .7;
+    }
+
+}
+
+
+/* ==================================================
+   09. PHOTO & VIDEO
+================================================== */
+
+.media-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 34px;
+    width: min(82vw, 760px);
+    z-index: 3;
+}
+
+
+/* Frame media */
+
+.media-box {
+    width: 78%;
+    overflow: hidden;
+    border-radius: 28px;
+    box-shadow: 0 0 34px rgba(255,143,199,.28);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: transparent;
+}
+
+
+/* Golden shadow */
+
+.home-page .media-box {
+    box-shadow: 0 0 30px rgba(214,183,122,.15);
+}
+
+
+/* Foto dan video */
+
+.media-box img,
+.media-box video {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 28px;
+}
+
+
+/* ==================================================
+   10. BUTTONS
+================================================== */
+
+/* Default button settings */
+
+#generateBtn,
+#loginBtn,
+#magicTouchBtn,
+:is(#magicGardenBtn, #orbitBtn),
+#closeCallPopup,
+#startCallBtn,
+#logoutBtn,
+.pink-btn {
+    padding: 18px 42px;
+    border: none;
+    border-radius: 999px;
+
+    background: #FF8FC7;
+    color: white;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+
+    box-shadow: 0 0 24px #FF8FC7;
+}
+
+
+/* Default transition */
+
+#generateBtn,
+#loginBtn,
+#magicTouchBtn,
+:is(#magicGardenBtn, #orbitBtn),
+#startCallBtn,
+#logoutBtn,
+.pink-btn {
+    transition: .35s;
+}
+
+
+/* Default hover */
+
+#generateBtn:hover,
+#loginBtn:hover,
+#magicTouchBtn:hover,
+:is(#magicGardenBtn, #orbitBtn):hover,
+#startCallBtn:hover,
+#logoutBtn:hover,
+.pink-btn:hover {
+    transform: scale(1.06);
+}
+
+
+/* Button spacing */
+
+#loginBtn {
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+:is(#magicGardenBtn, #orbitBtn) {
+    margin-top: 20px;
+}
+
+#startCallBtn,
+#logoutBtn {
+    margin-top: 25px;
+}
+
+
+/* Homepage gold buttons */
+
+.home-page #generateBtn,
+.home-page #loginBtn,
+.home-page #magicTouchBtn,
+.home-page :is(#magicGardenBtn, #orbitBtn) {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(17px, 1.05vw, 23px);
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    padding: 18px 40px;
+
+    color: var(--champagne);
+    background: rgba(80,15,32,.35);
+
+    border: 1px solid var(--antique-gold);
+
+    box-shadow: 0 0 16px rgba(214,183,122,.08);
+
+    transition: all .4s ease;
+}
+
+
+/* Homepage gold button hover */
+
+.home-page #generateBtn:hover,
+.home-page #loginBtn:hover,
+.home-page #magicTouchBtn:hover,
+.home-page :is(#magicGardenBtn, #orbitBtn):hover {
+    background: var(--champagne);
+    color: #240810;
+
+    box-shadow: 0 0 25px rgba(214,183,122,.3);
+
+    transform: scale(1.05);
+}
+
+
+/* ==================================================
+   11. POPUP SETTINGS
+================================================== */
+
+#loginPopup,
+#callPopup {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0,0,0,.85);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+#loginPopup {
+    z-index: 9999;
+}
+
+#callPopup {
+    z-index: 99999;
+}
+
+#loginPopup.show,
+#callPopup.show {
+    display: flex;
+}
+
+
+/* ==================================================
+   12. LOGIN POPUP
+================================================== */
+
+/* Default login box */
+
+.login-box {
+    background: #111;
+    padding: 35px;
+    border-radius: 20px;
+    width: 320px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.login-box input {
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+}
+
+.login-box button {
+    padding: 14px;
+    border: none;
+    border-radius: 999px;
+
+    background: #FF8FC7;
+    color: white;
+
+    font-family: 'Playfair Display', serif;
+
+    box-shadow: 0 0 24px #FF8FC7;
+}
+
+#loginError {
+    color: pink;
+    text-align: center;
+}
+
+
+/* Homepage login box */
+
+.home-page .login-box {
+    background: #300B15;
+
+    border: 1px solid var(--antique-gold);
+
+    box-shadow: 0 0 35px rgba(214,183,122,.12);
+}
+
+
+/* Login title */
+
+.home-page .login-box h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--champagne);
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+
+/* Login input */
+
+.home-page .login-box input {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+
+    background: #240810;
+    color: var(--ivory);
+
+    border: 1px solid var(--antique-gold);
+}
+
+
+/* Placeholder dan error */
+
+.home-page .login-box input::placeholder,
+.home-page #loginError {
+    color: var(--soft-champagne);
+}
+
+
+/* Login button */
+
+.home-page .login-box button {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    background: var(--champagne);
+    color: #240810;
+
+    box-shadow: none;
+}
+
+
+/* ==================================================
+   13. CALL POPUP
+================================================== */
+
+.call-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+
+/* Call image */
+
+#callImage {
+    width: min(85vw, 500px);
+    border-radius: 24px;
+
+    box-shadow: 0 0 30px rgba(255,143,199,.35);
+}
+
+
+/* Call text */
+
+#callText {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    letter-spacing: 2px;
+    text-align: center;
+    color: white;
+
+    text-shadow: 0 0 18px rgba(255,143,199,.5);
+}
+
+
+/* Incoming call buttons */
+
+#incomingButtons {
+    display: none;
+    gap: 18px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+
+/* ==================================================
+   14. RESPONSIVE MOBILE
+================================================== */
+
+@media (max-width: 768px) {
+
+    /* Default heading */
+
+    h2 {
+        font-size: 1.45rem;
+    }
+
+
+    /* Counter layout */
+
+    .count-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+
+
+    /* Default quotes */
+
+    #quoteOutput {
+        font-size: 1.2rem;
+    }
+
+
+    /* Call popup */
+
+    #callText {
+        font-size: 1.2rem;
+        padding: 0 14px;
+    }
+
+    #incomingButtons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .pink-btn {
+        width: 80%;
+        max-width: 300px;
+    }
+
+
+    /* Tanggal jadian */
+
+    .home-page #anniversaryDate {
+        font-size: 1.4rem;
+        letter-spacing: 2px;
+    }
+
+
+    /* Until */
+
+    .home-page .until-line {
+        font-size: 2rem;
+    }
+
+
+    /* Tanggal sekarang */
+
+    .home-page #fullDate {
+        font-size: 1.6rem;
+    }
+
+
+    /* Jam WIB */
+
+    .home-page #wibClock {
+        font-size: 1.3rem;
+    }
+
+
+    /* Angka counter */
+
+    .home-page .count-grid span {
+        font-size: 2.8rem;
+    }
+
+
+    /* Label counter */
+
+    .home-page .count-grid small {
+        font-size: 1rem;
+    }
+
+
+    /* And Still Counting */
+
+    .home-page .timer-box p {
+        font-size: 1.05rem;
+        letter-spacing: 3px;
+    }
+
+
+    /* Anniversary */
+
+    .home-page #specialDay {
+        font-size: 2.4rem;
+    }
+
+
+    /* Quotes */
+
+    .home-page #quoteOutput {
+        font-size: 1.5rem;
+    }
+
+
+    /* Homepage buttons */
+
+    .home-page #generateBtn,
+    .home-page #loginBtn,
+    .home-page #magicTouchBtn,
+    .home-page :is(#magicGardenBtn, #orbitBtn) {
+        font-size: .85rem;
+        letter-spacing: 1.5px;
+        padding: 16px 28px;
+    }
+
+}
